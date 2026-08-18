@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Raul Alvaro Salgado Olivera | RRASO MOTORS
+    </title>
+
+    <!-- FUENTE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =====================================
+            CONFIGURACIÓN GENERAL
+        ===================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(112, 35, 180, 0.45),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 80% 30%,
+                    rgba(220, 164, 53, 0.25),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 50% 90%,
+                    rgba(91, 34, 150, 0.35),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #050507,
+                    #10081b 45%,
+                    #09090d
+                );
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            overflow-x: hidden;
+        }
+
+        /* =====================================
+            EFECTOS DE LUZ DEL FONDO
+        ===================================== */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(112, 35, 180, 0.15);
+            filter: blur(100px);
+            top: -150px;
+            left: -150px;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(218, 164, 55, 0.12);
+            filter: blur(120px);
+            bottom: -200px;
+            right: -150px;
+            pointer-events: none;
+        }
+
+        /* =====================================
+            TARJETA
+        ===================================== */
+        .card {
+            width: 100%;
+            max-width: 1150px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(12, 12, 18, 0.97),
+                    rgba(20, 10, 29, 0.96)
+                );
+            border: 1px solid rgba(218, 171, 65, 0.45);
+            box-shadow:
+                0 35px 100px rgba(0, 0, 0, 0.75),
+                0 0 70px rgba(107, 37, 164, 0.15);
+        }
+
+        /* =====================================
+            LÍNEAS DECORATIVAS
+        ===================================== */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background:
+                linear-gradient(
+                    90deg,
+                    #6d28a8,
+                    #e0ae43,
+                    #6d28a8
+                );
+            z-index: 10;
+        }
+
+        /* =====================================
+            PORTADA
+        ===================================== */
+        .hero {
+            min-height: 650px;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            align-items: center;
+            padding: 55px;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(110, 38, 160, 0.18),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #060609,
+                    #12091b,
+                    #08080c
+                );
+        }
+
+        /* =====================================
+            LUCES DECORATIVAS
+        ===================================== */
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 800px;
+            height: 3px;
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    #8d35cf,
+                    #e4b34f,
+                    transparent
+                );
+            transform: rotate(-12deg);
+            top: 35%;
+            left: -100px;
+            opacity: 0.8;
+            box-shadow: 0 0 25px #8d35cf;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 650px;
+            height: 3px;
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    #e4b34f,
+                    #8d35cf,
+                    transparent
+                );
+            transform: rotate(12deg);
+            bottom: 28%;
+            right: -100px;
+            opacity: 0.65;
+            box-shadow: 0 0 25px #e4b34f;
+        }
+
+        /* =====================================
+            COLUMNAS
+        ===================================== */
+        .left-content {
+            position: relative;
+            z-index: 5;
+            padding-right: 30px;
+        }
+
+        .right-content {
+            position: relative;
+            z-index: 5;
+            padding-left: 30px;
+        }
+
+        /* =====================================
+            PEQUEÑO ICONO
+        ===================================== */
+        .mini-icon {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #dbae46;
+            color: #dbae46;
+            background: rgba(218, 174, 70, 0.05);
+            box-shadow: 0 0 25px rgba(218, 174, 70, 0.15);
+            margin-bottom: 25px;
+        }
+
+        .mini-icon i {
+            font-size: 27px;
+        }
+
+        /* =====================================
+            NOMBRE
+        ===================================== */
+        .name {
+            font-size: clamp(38px, 4.2vw, 64px);
+            line-height: 0.98;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .name .white {
+            color: white;
+            display: block;
+        }
+
+        .name .gold {
+            color: #dcae43;
+            display: block;
+            text-shadow: 0 0 25px rgba(220,174,67,0.15);
+        }
+
+        /* =====================================
+            BLOQUE DEL CARGO
+        ===================================== */
+        .position-box {
+            position: relative;
+            padding: 20px 25px;
+            margin-top: 10px;
+            border-left: 4px solid #dcae43;
+            border-radius: 0 14px 14px 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(220,174,67,0.12),
+                    rgba(107,38,160,0.08),
+                    transparent
+                );
+            box-shadow: inset 0 0 30px rgba(220,174,67,0.03);
+        }
+
+        .position-label {
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: #c8c8c8;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .position {
+            font-size: clamp(22px, 2.4vw, 31px);
+            font-weight: 900;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .position span {
+            color: #dcae43;
+        }
+
+        /* =====================================
+            EMPRESA
+        ===================================== */
+        .company {
+            margin-top: 18px;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #dcae43;
+        }
+
+        .specialty {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #d4d4d4;
+            line-height: 1.7;
+        }
+
+        .specialty strong {
+            color: #ffffff;
+        }
+
+        .brands {
+            margin-top: 8px;
+            color: #dcae43;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* =====================================
+            FRASE
+        ===================================== */
+        .phrase {
+            margin-top: 25px;
+            color: #d4d4d4;
+            font-size: 14px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .phrase::before {
+            content: "";
+            width: 40px;
+            height: 2px;
+            background: #dcae43;
+        }
+
+        /* =====================================
+            LOGO CENTRAL
+        ===================================== */
+        .center-logo {
+            position: relative;
+            z-index: 8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-container {
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                linear-gradient(
+                    135deg,
+                    #dcae43,
+                    #ffe59b,
+                    #8b5a17,
+                    #dcae43
+                );
+            box-shadow:
+                0 0 0 3px rgba(220,174,67,0.2),
+                0 0 50px rgba(220,174,67,0.3),
+                0 0 100px rgba(107,38,160,0.25);
+        }
+
+        .logo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0b0a10;
+            overflow: hidden;
+            border: 2px solid #4d2371;
+        }
+
+        .logo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        /* =====================================
+            BRILLO DEL LOGO
+        ===================================== */
+        .logo-glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(218,174,67,0.15),
+                    transparent 65%
+                );
+            filter: blur(10px);
+            z-index: -1;
+        }
+
+        /* =====================================
+            BOTONES
+        ===================================== */
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            width: 54px;
+            height: 54px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 13px;
+            color: #dcae43;
+            border: 1px solid #dcae43;
+            background: rgba(0,0,0,0.35);
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: inset 0 0 15px rgba(220,174,67,0.03);
+        }
+
+        .button i {
+            font-size: 20px;
+        }
+
+        .button:hover {
+            background: #dcae43;
+            color: #111;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(220,174,67,0.25);
+        }
+
+        /* =====================================
+            CONTACTO
+        ===================================== */
+        .contact-section {
+            position: relative;
+            padding: 45px 55px;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(18,10,25,0.95),
+                    rgba(7,7,10,0.98)
+                );
+            border-top: 1px solid rgba(220,174,67,0.18);
+        }
+
+        .contact-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .contact-title i {
+            color: #dcae43;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        /* =====================================
+            CONTACT ITEMS
+        ===================================== */
+        .contact-item {
+            padding: 22px;
+            border-radius: 15px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.055),
+                    rgba(107,38,160,0.04)
+                );
+            border: 1px solid rgba(220,174,67,0.15);
+            transition: 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(220,174,67,0.55);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            color: #111;
+            background: #dcae43;
+            margin-bottom: 14px;
+        }
+
+        .contact-item h3 {
+            color: #dcae43;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            word-break: break-word;
+            line-height: 1.5;
+        }
+
+        .contact-item a:hover {
+            color: #dcae43;
+        }
+
+        /* =====================================
+            DIRECCIÓN
+        ===================================== */
+        .address {
+            margin-top: 20px;
+            padding: 22px 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(220,174,67,0.18);
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(107,38,160,0.10),
+                    rgba(220,174,67,0.04)
+                );
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .address-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .address-icon {
+            min-width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #111;
+            background: #dcae43;
+        }
+
+        .address h3 {
+            color: #dcae43;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .address p {
+            color: #ddd;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .map-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border-radius: 8px;
+            color: #111;
+            background: #dcae43;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .map-button:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* =====================================
+            PIE
+        ===================================== */
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: #777;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer strong {
+            color: #dcae43;
+            letter-spacing: 2px;
+        }
+
+        /* =====================================
+            TABLET
+        ===================================== */
+        @media (max-width: 950px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 50px 35px;
+            }
+
+            .left-content {
+                padding: 0;
+                order: 1;
+            }
+
+            .center-logo {
+                order: 2;
+                margin: 45px 0;
+            }
+
+            .right-content {
+                padding: 0;
+                order: 3;
+            }
+
+            .mini-icon {
+                margin: 0 auto 25px;
+            }
+
+            .position-box {
+                text-align: left;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .company, .specialty, .brands {
+                text-align: center;
+            }
+
+            .phrase, .buttons {
+                justify-content: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =====================================
+            CELULAR
+        ===================================== */
+        @media (max-width: 550px) {
+            body {
+                padding: 0;
+            }
+
+            .card {
+                border-radius: 0;
+                min-height: 100vh;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 45px 20px;
+            }
+
+            .name {
+                font-size: 39px;
+                letter-spacing: -1.5px;
+            }
+
+            .logo-container {
+                width: 245px;
+                height: 245px;
+            }
+
+            .logo-glow {
+                width: 270px;
+                height: 270px;
+            }
+
+            .position-box {
+                padding: 18px 20px;
+            }
+
+            .position {
+                font-size: 23px;
+            }
+
+            .company {
+                font-size: 18px;
+                letter-spacing: 3px;
+            }
+
+            .contact-section {
+                padding: 35px 20px;
+            }
+
+            .address {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .map-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         TARJETA PRINCIPAL
+    ====================================== -->
+    <div class="card">
+
+        <!-- =================================
+             PORTADA
+        ================================== -->
+        <section class="hero">
+
+            <!-- ===============================
+                 INFORMACIÓN IZQUIERDA
+            ================================ -->
+            <div class="left-content">
+
+                <div class="mini-icon">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+
+                <h1 class="name">
+                    <span class="white">
+                        Raul
+                    </span>
+                    <span class="gold">
+                        Alvaro Salgado
+                    </span>
+                    <span class="gold">
+                        Olivera
+                    </span>
+                </h1>
+
+                <!-- CARGO -->
+                <div class="position-box">
+                    <div class="position-label">
+                        LIDERANDO LA EXPERIENCIA AUTOMOTRIZ
+                    </div>
+
+                    <div class="position">
+                        GERENTE <span>COMERCIAL</span>
+                    </div>
+                </div>
+
+                <div class="company">
+                    RRASO MOTORS
+                </div>
+
+                <div class="specialty">
+                    <strong>
+                        Especialistas en soluciones automotrices
+                    </strong>
+                </div>
+
+                <div class="brands">
+                    NISSAN
+                    &nbsp;•&nbsp;
+                    RENAULT
+                    &nbsp;•&nbsp;
+                    VOLKSWAGEN
+                </div>
+
+                <div class="phrase">
+                    Movemos tu mundo.
+                    Impulsamos tus decisiones.
+                </div>
+
+                <!-- BOTONES -->
+                <div class="buttons">
+                    <!-- WHATSAPP -->
+                    <a class="button" href="https://wa.me/51955543897" target="_blank" title="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <!-- CORREO -->
+                    <a class="button" href="mailto:asalgaldo2050@gmail.com" title="Correo">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                    <!-- CONTACTO -->
+                    <a class="button" href="https://wa.me/51955543897" target="_blank" title="Contactar">
+                        <i class="fa-solid fa-phone"></i>
+                    </a>
+
+                    <!-- UBICACIÓN -->
+                    <a class="button" href="https://www.google.com/maps?q=-13.545667,-71.899833" target="_blank" title="Ubicación">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===============================
+                 LOGO CENTRAL
+            ================================ -->
+            <div class="center-logo">
+                <div class="logo-glow"></div>
+                <div class="logo-container">
+                    <div class="logo-inner">
+                        <!-- AQUÍ SE CORRIGIÓ LA RUTA DE LA IMAGEN -->
+                        <img src="Imagenes/logo-rraso.png.jpeg" alt="RRASO Motors">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===============================
+                 PARTE DERECHA
+            ================================ -->
+            <div class="right-content">
+                <!-- espacio para mantener equilibrio visual -->
+            </div>
+
+        </section>
+
+        <!-- =================================
+             INFORMACIÓN DE CONTACTO
+        ================================== -->
+        <section class="contact-section">
+
+            <h2 class="contact-title">
+                <i class="fa-solid fa-address-card"></i>
+                Contacto profesional
+            </h2>
+
+            <div class="contact-grid">
+                <!-- WHATSAPP -->
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3>
+                        WhatsApp
+                    </h3>
+                    <a href="https://wa.me/51955543897" target="_blank">
+                        +51 955 543 897
+                    </a>
+                </div>
+
+                <!-- CORREO -->
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <h3>
+                        Email
+                    </h3>
+                    <a href="mailto:asalgaldo2050@gmail.com">
+                        asalgaldo2050@gmail.com
+                    </a>
+                </div>
+
+                <!-- EMPRESA -->
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h3>
+                        Especialidad
+                    </h3>
+                    <a href="#">
+                        Nissan · Renault · Volkswagen
+                    </a>
+                </div>
+            </div>
+
+            <!-- =================================
+                 DIRECCIÓN
+            ================================== -->
+            <div class="address">
+                <div class="address-info">
+                    <div class="address-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Visítanos
+                        </h3>
+                        <p>
+                            Vía Evitamiento APV Picol,
+                            Calle Quina 166,
+                            San Jerónimo, Cusco.
+                        </p>
+                        <p>
+                            13°32'44.4"S
+                            71°53'59.4"W
+                        </p>
+                    </div>
+                </div>
+
+                <!-- MAPA -->
+                <a class="map-button" href="https://www.google.com/maps?q=-13.545667,-71.899833" target="_blank">
+                    <i class="fa-solid fa-location-arrow"></i>
+                    VER UBICACIÓN
+                </a>
+            </div>
+
+        </section>
+
+        <!-- =================================
+             PIE
+        ================================== -->
+        <footer class="footer">
+            <strong>
+                RRASO MOTORS
+            </strong>
+            <br>
+            Nissan · Renault · Volkswagen
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
